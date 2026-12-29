@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Collection Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+      <header class="card-header">
+        <span class="eyebrow">Data Collection</span>
+        <h1 id="form-title">Submit Your Details</h1>
+        <p class="subtitle">
+          Entries are saved to the linked Google Sheet and emailed to
+          <strong>shettypreethana@gmail.com</strong>.
+        </p>
+      </header>
+
+      <form id="data-form" novalidate>
+        <!-- Name -->
+        <div class="field">
+          <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Enter full name"
+            required
+            aria-describedby="name-error"
+          >
+          <p class="error-msg" id="name-error" role="alert" hidden></p>
+        </div>
+
+        <!-- Gender -->
+        <fieldset class="field">
+          <legend>Gender <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-grid" role="radiogroup" aria-describedby="gender-error">
+            <label class="radio-card" for="gender-male">
+              <input id="gender-male" type="radio" name="gender" value="MALE" required>
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-label">Male</span>
+            </label>
+            <label class="radio-card" for="gender-female">
+              <input id="gender-female" type="radio" name="gender" value="FEMALE" required>
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-label">Female</span>
+            </label>
+          </div>
+          <p class="error-msg" id="gender-error" role="alert" hidden></p>
+        </fieldset>
+
+        <!-- Age -->
+        <div class="field">
+          <label for="age">Age <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="age"
+            name="age"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="120"
+            step="1"
+            placeholder="Enter age (1–120)"
+            required
+            aria-describedby="age-error"
+          >
+          <p class="error-msg" id="age-error" role="alert" hidden></p>
+        </div>
+
+        <p class="form-banner error-banner" id="form-error" role="alert" hidden></p>
+
+        <button id="submit-btn" class="submit-btn" type="submit">
+          <span class="btn-spinner" aria-hidden="true" hidden></span>
+          <span class="btn-text">Submit</span>
+        </button>
+      </form>
+
+      <!-- Confirmation state -->
+      <div id="success-panel" class="success-panel" role="status" aria-live="polite" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+        </div>
+        <h2>Submission Sent</h2>
+        <p class="success-desc">
+          Your response has been submitted to the Google Form/Sheet. Once the
+          Apps Script email trigger is enabled, a notification is sent to
+          <strong>shettypreethana@gmail.com</strong>.
+        </p>
+
+        <dl class="summary-list">
+          <div><dt>Name</dt><dd id="summary-name">—</dd></div>
+          <div><dt>Gender</dt><dd id="summary-gender">—</dd></div>
+          <div><dt>Age</dt><dd id="summary-age">—</dd></div>
+          <div><dt>Submitted</dt><dd id="summary-time">—</dd></div>
+        </dl>
+
+        <button id="reset-btn" class="secondary-btn" type="button">Submit Another Entry</button>
+      </div>
+    </section>
+
+    <!-- Local submission log -->
+    <section class="card history-card" id="history-section" aria-labelledby="history-title" hidden>
+      <div class="history-header">
+        <div>
+          <h2 id="history-title">Recent Submissions</h2>
+          <p class="history-note">Saved locally in this browser for quick reference.</p>
+        </div>
+        <div class="history-actions">
+          <button id="export-csv-btn" class="ghost-btn" type="button">Export CSV</button>
+          <button id="clear-history-btn" class="ghost-btn danger" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="setup-details">
+      <summary>Email &amp; Google Sheet Setup Guide</summary>
+      <ol>
+        <li>Open your Google Form → <strong>Responses</strong> tab → click <strong>Link to Sheets</strong> to connect a Google Sheet.</li>
+        <li>Open the linked Google Sheet → <strong>Extensions → Apps Script</strong>.</li>
+        <li>Paste the contents of <code>Code.gs</code> (included in this folder) and save.</li>
+        <li>Click <strong>Triggers</strong> (clock icon) → <strong>Add Trigger</strong> → choose <code>onFormSubmit</code>, event source <strong>From spreadsheet</strong>, event type <strong>On form submit</strong>, and authorize it once.</li>
+      </ol>
+      <p class="setup-footnote">
+        Submissions from this page post straight to your Google Form (updating the linked Sheet immediately) and fire <code>onFormSubmit</code> to email <strong>shettypreethana@gmail.com</strong>.
+      </p>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
